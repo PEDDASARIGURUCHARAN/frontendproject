@@ -1,0 +1,168 @@
+/* Notification System Styles */
+.notification-system {
+  position: relative;
+}
+
+.notification-bell {
+  background: none;
+  border: none;
+  cursor: pointer;
+  position: relative;
+  color: #555;
+  padding: 5px;
+  transition: color 0.2s;
+}
+
+.notification-bell:hover {
+  color: #6e8efb;
+}
+
+.notification-badge {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  background-color: #ff5252;
+  color: white;
+  border-radius: 50%;
+  width: 18px;
+  height: 18px;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+}
+
+.notification-panel {
+  position: absolute;
+  top: 40px;
+  right: 0;
+  width: 350px;
+  max-height: 400px;
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  z-index: 1000;
+  overflow: hidden;
+  animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.notification-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px;
+  border-bottom: 1px solid #eee;
+}
+
+.notification-header h3 {
+  margin: 0;
+  font-size: 18px;
+  color: #333;
+}
+
+.mark-all-read {
+  background: none;
+  border: none;
+  color: #6e8efb;
+  font-size: 14px;
+  cursor: pointer;
+  padding: 0;
+}
+
+.notification-list {
+  max-height: 350px;
+  overflow-y: auto;
+}
+
+.notification-item {
+  padding: 15px;
+  border-bottom: 1px solid #eee;
+  cursor: pointer;
+  display: flex;
+  align-items: flex-start;
+  transition: background-color 0.2s;
+}
+
+.notification-item:hover {
+  background-color: #f9f9f9;
+}
+
+.notification-item.unread {
+  background-color: #f0f5ff;
+}
+
+.notification-item.unread:hover {
+  background-color: #e8f0ff;
+}
+
+.notification-content {
+  flex: 1;
+}
+
+.notification-message {
+  margin: 0 0 5px 0;
+  font-size: 14px;
+  color: #333;
+  line-height: 1.4;
+}
+
+.notification-time {
+  font-size: 12px;
+  color: #888;
+}
+
+.delete-notification {
+  background: none;
+  border: none;
+  color: #ccc;
+  font-size: 18px;
+  cursor: pointer;
+  padding: 0 0 0 10px;
+  transition: color 0.2s;
+}
+
+.delete-notification:hover {
+  color: #ff5252;
+}
+
+.no-notifications {
+  padding: 20px;
+  text-align: center;
+  color: #888;
+}
+
+/* Notification types */
+.notification-item.success .notification-message {
+  border-left: 3px solid #4caf50;
+  padding-left: 10px;
+}
+
+.notification-item.error .notification-message {
+  border-left: 3px solid #f44336;
+  padding-left: 10px;
+}
+
+.notification-item.info .notification-message {
+  border-left: 3px solid #2196f3;
+  padding-left: 10px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 480px) {
+  .notification-panel {
+    width: 300px;
+    right: -100px;
+  }
+}
